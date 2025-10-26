@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+#starfield {
+    background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+    overflow: hidden;
+}
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle infinite ease-in-out;
+    will-change: opacity;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.1; }
+    50% { opacity: 1; }
+}
+@keyframes twinkle {
+    0% { opacity: 0.2; }
+    50% { opacity: 1; }
+    100% { opacity: 0.2; }
+}
+
+/* Letter opening animation */
+@keyframes letterOpen {
+    0% { transform: scaleY(0); opacity: 0; }
+    100% { transform: scaleY(1); opacity: 1; }
+}
+
+.letter-open {
+    animation: letterOpen 1s ease-out forwards;
+}
+
+/* Typing cursor effect */
+#typedMessage {
+    white-space: pre-wrap;
+    font-family: 'Courier New', Courier, monospace;
+    line-height: 1.8;
+}
+
+#typedMessage::after {
+    content: "|";
+    animation: blink 1s step-end infinite;
+    color: #ec4899;
+}
+
+#letterContent {
+    background-color: #111827;
+    padding: 2rem;
+    border-radius: 0.5rem;
+    border-left: 4px solid #ec4899;
+}
+@keyframes blink {
+    from, to { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+@keyframes pulseGlow {
+    0% {
+        text-shadow: 0 0 5px rgba(236, 72, 153, 0.5);
+    }
+    50% {
+        text-shadow: 0 0 15px rgba(236, 72, 153, 0.8), 
+                     0 0 25px rgba(168, 85, 247, 0.5);
+    }
+    100% {
+        text-shadow: 0 0 5px rgba(236, 72, 153, 0.5);
+    }
+}

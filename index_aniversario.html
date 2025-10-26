@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellar Love Letter</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col">
+    <div id="starfield" class="fixed inset-0 z-0"></div>
+    
+    <main class="flex-grow flex flex-col items-center justify-center z-10 p-4">
+        <div class="max-w-md w-full bg-gray-900/80 backdrop-blur-md rounded-xl p-8 shadow-2xl border border-purple-500/20">
+            <h1 class="text-3xl font-bold text-center mb-6 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500 transition-all duration-2000">
+                <i data-feather="heart" class="inline mr-2"></i>Oi, chérie!
+            </h1>
+<p class="text-center mb-8 text-gray-300">
+                Fiz um site porque um simples "Feliz Aniversário" não era o bastante.
+            </p>
+            
+            <button id="openLetterBtn" class="w-full py-3 px-6 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg font-medium hover:from-purple-700 hover:to-pink-700 transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-2">
+                <i data-feather="mail" class="w-5 h-5"></i> Abrir a Carta
+            </button>
+        </div>
+
+        <div id="letterContainer" class="hidden max-w-md w-full mt-8 bg-gray-900/80 backdrop-blur-md rounded-xl p-8 shadow-2xl border border-purple-500/20">
+            <div class="relative">
+                <div class="absolute top-0 left-0 w-full h-full bg-black/50 rounded-lg"></div>
+                <div id="letterContent" class="relative min-h-64">
+                    <p id="typedMessage" class="text-gray-200 text-lg leading-relaxed"></p>
+                </div>
+            </div>
+
+            <button id="interactionBtn" class="hidden mt-6 w-full py-3 px-6 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-lg font-medium hover:from-blue-700 hover:to-indigo-700 transition-all shadow-lg">
+                Você ainda tá aqui?
+            </button>
+
+            <div id="finalMessage" class="hidden mt-4 p-4 bg-indigo-900/30 rounded-lg border border-indigo-500/30">
+                <p class="text-gray-200">Fico feliz que você esteja aqui. Você significa muito pra mim. <i data-feather="heart" class="inline w-4 h-4 text-pink-400"></i></p>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+    <script>
+        feather.replace();
+    </script>
+    <audio id="bgMusic" src="https://assets.mixkit.co/sfx/preview/mixkit-happy-birthday-piano-1063.mp3" preload="auto"></audio>
+</body>
+</html>
